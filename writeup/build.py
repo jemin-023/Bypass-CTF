@@ -15,11 +15,11 @@ CATCOL = {
     'Miscellaneous': 'B7950B', 'Pwn': '922B21', 'Web': '1F618D', 'Sanity': '5D6D7E',
 }
 # characters missing from the main/mono fonts -> rendered with a fallback font
-FALLBACK = set('∈−√∞∪∫≈≡≤≥⟨⟩‖⁶↔⊕')
+FALLBACK = set('∈−√∞∪∫≈≡≤≥⟨⟩‖↔⊕→←')
 EMOJI = {'🔒': '\\fbemoji{🔒}'}
 
 # ---------------------------------------------------------------- escaping
-SPECIAL = {'\\': '\\textbackslash{}', '{': '\\{', '}': '\\}', '#': '\\#', '$': '\\$',
+SPECIAL = {'⁶': '\\textsuperscript{6}', '\\': '\\textbackslash{}', '{': '\\{', '}': '\\}', '#': '\\#', '$': '\\$',
            '%': '\\%', '&': '\\&', '_': '\\_', '^': '\\textasciicircum{}',
            '~': '\\textasciitilde{}', '<': '\\textless{}', '>': '\\textgreater{}',
            '|': '\\textbar{}', '"': '"'}
@@ -44,7 +44,7 @@ def esc_text(s):
     # long unbroken tokens in prose get break points
     out = []
     for tok in re.split(r'(\s+)', s):
-        if len(tok) > 28 and not tok.isspace():
+        if len(tok) > 16 and not tok.isspace():
             out.append(esc_break(tok))
         else:
             out.append(esc(tok))
@@ -64,6 +64,7 @@ def parse_index():
         fm = re.fullmatch(r'`(.*)`', flag)
         if fm:
             flag = fm.group(1)
+        flag = flag.replace('`', '')
         rows.append(dict(name=m.group(1), cat=cat, pts=int(m.group(3)), flag=flag, path=m.group(2)))
     assert rows, 'no challenges parsed from README.md'
     return rows
@@ -317,10 +318,12 @@ PREAMBLE = r'''\documentclass[10pt,a4paper]{article}
 \usepackage[most]{tcolorbox}
 \usepackage{fancyhdr}
 \usepackage{titlesec}
+\usepackage{needspace}
 \usepackage{tocloft}
 \usepackage[hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
 \hypersetup{colorlinks=true,linkcolor=black!80,urlcolor=blue!60!black,pdftitle={BYPASS CTF Write-ups},pdfauthor={Jemin Morabiya (jemin-023)}}
 \usepackage{bookmark}
+\emergencystretch=4em
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
 \definecolor{accent}{HTML}{34495E}
 \definecolor{ink}{HTML}{1B2631}
@@ -337,8 +340,8 @@ PREAMBLE = r'''\documentclass[10pt,a4paper]{article}
 \setcounter{tocdepth}{2}
 \newcommand{\icode}[1]{{\ttfamily\setlength{\fboxsep}{1pt}\colorbox{black!6}{\strut #1}}}
 \renewcommand{\icode}[1]{\texttt{\textcolor{accent!70!black}{#1}}}
-\newcommand{\chsec}[1]{\par\vspace{6pt}{\sffamily\bfseries\large\textcolor{accent}{#1}}\par\nopagebreak\vspace{-2pt}{\color{accent!40}\rule{\linewidth}{0.6pt}}\par\nopagebreak}
-\newcommand{\chsubsec}[1]{\par\vspace{3pt}{\sffamily\bfseries\textcolor{accent!80!black}{#1}}\par\nopagebreak}
+\newcommand{\chsec}[1]{\par\needspace{6\baselineskip}\vspace{6pt}{\sffamily\bfseries\large\textcolor{accent}{#1}}\par\nopagebreak\vspace{-2pt}{\color{accent!40}\rule{\linewidth}{0.6pt}}\par\nopagebreak}
+\newcommand{\chsubsec}[1]{\par\needspace{4\baselineskip}\vspace{3pt}{\sffamily\bfseries\textcolor{accent!80!black}{#1}}\par\nopagebreak}
 \newtcolorbox{codebox}[1]{enhanced,breakable,colback=black!3,colframe=accent!60,boxrule=0.5pt,arc=2pt,left=4pt,right=4pt,top=2pt,bottom=2pt,
   fonttitle=\sffamily\scriptsize\bfseries,coltitle=white,colbacktitle=accent!75,title={#1},attach boxed title to top right={yshift=-2mm,xshift=-3mm},boxed title style={arc=1pt,boxrule=0pt}}
 \newtcolorbox{quotebox}{enhanced,breakable,colback=accent!5,colframe=accent!5,borderline west={2.5pt}{0pt}{accent},sharp corners,boxrule=0pt,left=8pt}
@@ -382,7 +385,7 @@ def main():
     # overview
     T.append('\\section*{Overview}\\addcontentsline{toc}{section}{Overview}\\markboth{Overview}{Overview}\n')
     T.append('This document collects the write-ups for all %d challenges solved at BYPASS CTF, for a total of %d points. '
-             'Each challenge section is generated directly from the write-up in the repository (\\texttt{<category>/<slug>/README.md}); '
+             'Each challenge section is generated directly from the write-up in the repository (\\texttt{<category>/\\hspace{0pt}<slug>/\\hspace{0pt}README.md}); '
              'long source listings are truncated in print with a visible note and are kept in full in the repository.\n\n'
              % (len(rows), sum(r['pts'] for r in rows)))
     T.append('\\begin{center}\\begin{tabular}{>{\\sffamily}l r r}\\toprule\\textbf{Category} & \\textbf{Solved} & \\textbf{Points}\\\\\\midrule\n')
@@ -392,7 +395,7 @@ def main():
     T.append('\\clearpage\\tableofcontents\\clearpage\n')
     # flag summary
     T.append('\\section*{Flag Summary}\\addcontentsline{toc}{section}{Flag Summary}\\markboth{Flag Summary}{Flag Summary}\n')
-    T.append('{\\small\\begin{longtable}{>{\\raggedright\\arraybackslash}p{4.2cm} r >{\\raggedright\\arraybackslash\\ttfamily}p{10.2cm}}\n'
+    T.append('{\\small\\renewcommand{\\arraystretch}{1.25}\\begin{longtable}{>{\\raggedright\\arraybackslash}p{4.2cm} r >{\\raggedright\\arraybackslash\\ttfamily}p{10.2cm}}\n'
              '\\toprule\\textbf{Challenge} & \\textbf{Pts} & \\textrm{\\textbf{Flag}}\\\\\\midrule\\endhead\n')
     for c, rs in cats.items():
         T.append('\\multicolumn{3}{l}{\\cellcolor[HTML]{%s}\\textcolor{white}{\\sffamily\\bfseries %s}}\\\\\n' % (CATCOL.get(c, '555555'), esc(c)))
