@@ -1,0 +1,12 @@
+The group order is smooth:
+\begin{equation*}
+p - 1 = 2\prod_{i=1}^{16} \ell_i , \qquad \ell_i \approx 2^{33}.
+\end{equation*}
+For each prime factor $\ell$ of $p-1$, project the problem $A \equiv g^x \pmod p$ into the subgroup of order dividing $\ell$:
+\begin{equation*}
+g_\ell = g^{(p-1)/\ell}, \qquad A_\ell = A^{(p-1)/\ell}, \qquad g_\ell^{\,x_\ell} \equiv A_\ell \pmod p, \qquad x_\ell \equiv x \pmod{\ell}.
+\end{equation*}
+A generic square-root algorithm solves each small logarithm in about $\sqrt{\ell} \approx 2^{16.5}$ group operations. The Chinese remainder theorem then combines the residues $x_\ell$ into $x$, which is checked with $2^x \equiv A \pmod p$. The key is
+\begin{equation*}
+K = \operatorname{SHA256}(x_{\text{big-endian}})[0{:}16].
+\end{equation*}

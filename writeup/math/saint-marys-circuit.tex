@@ -1,0 +1,11 @@
+\textbf{Wiring.} With mask $m$ and bit permutation $\pi$, the training word $0$ reads back as $m$, and each one-hot word $2^i$ reads back as $2^{\pi(i)} \oplus m$, which reveals $\pi$.
+
+\textbf{Hamming(12,8).} With positions numbered $1$ to $12$, the syndrome is the XOR of the positions of the set bits:
+\begin{equation*}
+s = \bigoplus_{j :\, w_j = 1} j , \qquad s = 0 \text{ for a valid word; otherwise flip bit } s .
+\end{equation*}
+\textbf{Gray index.}
+\begin{equation*}
+g = n \oplus (n \gg 1), \qquad n = g \oplus (g \gg 1) \oplus (g \gg 2) \oplus \cdots
+\end{equation*}
+\textbf{XOR chain.} Since $d_i = x_i \oplus x_{i-1}$, a running XOR recovers $x_i = d_i \oplus x_{i-1}$.

@@ -1,0 +1,11 @@
+Every operation on byte cells can be undone, so the stored program can be run backwards:
+\begin{align*}
+\text{XOR:}\quad & c_a \leftarrow c_a \oplus b & &\Rightarrow\ c_a \leftarrow c_a \oplus b \\
+\text{ADD:}\quad & c_a \leftarrow c_a + b & &\Rightarrow\ c_a \leftarrow c_a - b \\
+\text{ROL:}\quad & c_a \leftarrow \operatorname{rol}_8(c_a, b) & &\Rightarrow\ c_a \leftarrow \operatorname{ror}_8(c_a, b) \\
+\text{SWAP:}\quad & c_a \leftrightarrow c_b & &\Rightarrow\ c_a \leftrightarrow c_b \\
+\text{MIX:}\quad & c_a \leftarrow c_a + c_b & &\Rightarrow\ c_a \leftarrow c_a - c_b \\
+\text{MUL:}\quad & c_a \leftarrow c_a (2b+1) & &\Rightarrow\ c_a \leftarrow c_a (2b+1)^{-1} \\
+\text{XORMIX:}\quad & c_a \leftarrow c_a \oplus c_b & &\Rightarrow\ c_a \leftarrow c_a \oplus c_b
+\end{align*}
+Arithmetic is modulo $256$. The multiplier $2b+1$ is odd, so it is always a unit there. MIX and XORMIX are invertible when $a \neq b$. The opcode assignment is one of $7! = 5040$ possibilities, and only one fits the traces.

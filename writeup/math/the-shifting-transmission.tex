@@ -1,0 +1,9 @@
+State $i$ is a row permutation of the unknown master square $M$, and a clockwise quarter turn acts on cells as shown:
+\begin{equation*}
+G_i(r, c) = M(\sigma_i(r),\, c), \qquad R(r, c) = (c,\ 4 - r).
+\end{equation*}
+Placing plate $P$, turned $k$ times, at state $i$ forces $M(\sigma_i(r), c) = v$ for each visible letter $v$ at $(r,c)$. The solver looks for eight plates and rotations for which $M$ is well defined and injective. Decryption of letter $j$ uses
+\begin{equation*}
+i = \lfloor j / 5 \rfloor \bmod 8, \qquad p_j = G_i\big((r - 1) \bmod 5,\ (c - 1) \bmod 5\big),
+\end{equation*}
+where $(r, c)$ is the position of the ciphertext letter in $G_i$.

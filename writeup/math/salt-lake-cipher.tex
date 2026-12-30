@@ -1,0 +1,16 @@
+\textbf{FC9 instrument.} Over $\mathbb{F}_p$ with $p = 65539$, each stream hides two polynomials $F$ and $G$. The calibration relabelings are affine, so they are undone first:
+\begin{equation*}
+\text{tag} = \alpha x + \beta, \qquad \text{export} = \gamma y + \delta .
+\end{equation*}
+Each sample then gives $S = F + G$ (degree 9) and $P = FG$ (degree 18). Berlekamp--Welch decodes each one despite bad samples: find $E$ monic with $\deg E = e$ and $R$ with $\deg R \le e + \deg S$ such that
+\begin{equation*}
+R(x_i) = y_i\,E(x_i) \quad \text{for all } i, \qquad S = R / E ,
+\end{equation*}
+and likewise for $P$. The two polynomials are the roots of $t^2 - S t + P$:
+\begin{equation*}
+F, G = \frac{S \pm \sqrt{S^2 - 4P}}{2} .
+\end{equation*}
+\textbf{Traces to eigenvalues (A05).} Newton's identities turn power sums $p_k = \operatorname{tr}(M^k)$ into the elementary symmetric functions $e_k$, whose polynomial has the eigenvalues as roots:
+\begin{equation*}
+k\,e_k = \sum_{i=1}^{k} (-1)^{i-1} e_{k-i}\, p_i .
+\end{equation*}

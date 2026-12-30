@@ -1,0 +1,8 @@
+The shortest pulse on the line lasts one bit, so the baud rate is its reciprocal:
+\begin{equation*}
+\text{baud} = \frac{1}{42.633015\ \mu\text{s}} \approx 23{,}456 .
+\end{equation*}
+A packet $(\text{seq}, \text{data}, \text{check})$ is genuine only if
+\begin{equation*}
+\text{check} = \text{seq} \oplus \text{data}.
+\end{equation*}

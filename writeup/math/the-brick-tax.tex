@@ -1,0 +1,17 @@
+\textbf{Two layers.} The two base-4 layers come from halved channel differences,
+\begin{equation*}
+A = \tfrac12 (G - R), \qquad B = \tfrac12 (G - B_{\text{blue}}).
+\end{equation*}
+They are aligned by an affine map over the prime field $\mathbb{F}_{353}$:
+\begin{equation*}
+\begin{pmatrix} y' \\ x' \end{pmatrix} \equiv
+\begin{pmatrix} 303 & 266 \\ 19 & 238 \end{pmatrix}
+\begin{pmatrix} y \\ x \end{pmatrix} +
+\begin{pmatrix} 253 \\ 62 \end{pmatrix} \pmod{353}.
+\end{equation*}
+An affine map of the plane has $6$ parameters. Two registration marks give $4$ equations, which leaves $353^2$ candidates for each pairing of the marks.
+
+\textbf{Load test.} Choose $b \in \{0,1\}^{50}$ to minimise the weighted XOR disagreements, subject to
+\begin{equation*}
+\sum_{i=0}^{49} b_i = 25, \qquad \sum_{i=0}^{49} (i+1)\, b_i \equiv 7 \pmod{17}.
+\end{equation*}

@@ -1,0 +1,9 @@
+For each byte $i = 0, \dots, 49$ the binary checks
+\begin{equation*}
+\operatorname{rol}_8\big( (S[m_i] + K^{(1)}_i) \bmod 256,\ R_i \big) \oplus K^{(2)}_i = T_i .
+\end{equation*}
+Each step is invertible and the bytes are independent, so
+\begin{equation*}
+m_i = S^{-1}\Big[ \big( \operatorname{ror}_8( T_i \oplus K^{(2)}_i,\ R_i ) - K^{(1)}_i \big) \bmod 256 \Big].
+\end{equation*}
+The decoy branch tests $(x^2 - x) \bmod 2$. Since $x^2 - x = x(x-1)$ is a product of consecutive integers, it is always even and the branch never runs.

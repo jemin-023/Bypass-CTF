@@ -1,0 +1,15 @@
+Every layer is linear or affine over $\mathrm{GF}(2)$, so the whole cipher is affine:
+\begin{equation*}
+E_k(x) = L(x) \oplus c_k ,
+\end{equation*}
+where $L$ does not depend on the key. For any key $k$ and inputs $a, b$ the constant cancels:
+\begin{equation*}
+E_k(a) \oplus E_k(b) = L(a \oplus b) = E_0(a) \oplus E_0(b).
+\end{equation*}
+In CTR mode, with counter blocks $B_i = \text{nonce} \,\|\, i$ and known first block $P_0$,
+\begin{align*}
+KS_0 &= C_0 \oplus P_0, \\
+KS_i &= KS_0 \oplus E_0(B_i) \oplus E_0(B_0), \\
+P_i &= C_i \oplus KS_i .
+\end{align*}
+Without the public specification, an affine map on $\mathrm{GF}(2)^{128}$ would need $1 + 128 = 129$ evaluations to reconstruct: the image of $0$ and of each basis vector.

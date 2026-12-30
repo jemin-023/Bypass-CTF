@@ -1,0 +1,17 @@
+\textbf{Page key chain.} With $a_{n-1}$ the previous answer (the native token for $n = 1$),
+\begin{equation*}
+k_n = \operatorname{SHA256}(a_{n-1} \,\|\, \text{salt}), \qquad
+KS_{n,j} = \operatorname{HMAC\text{-}SHA256}\big(k_n,\ n_{\text{u16be}} \,\|\, j_{\text{u32be}}\big).
+\end{equation*}
+\textbf{Note 1.} The pairs $\{f(x), g(x)\}$ over $\mathbb{F}_{65537}$ are unordered, but $s(x) = f(x) + g(x)$ is not affected by the order. Fitting $s$ exposes the bad rows. A degree-$7$ polynomial needs $8$ points; fixing the order of the first pair leaves $2^7$ choices for the others, and then $g = s - f$.
+
+\textbf{Note 4.} A complete canonical Huffman code with lengths $\ell_i$ satisfies the Kraft equality, which prunes the missing lengths:
+\begin{equation*}
+\sum_i 2^{-\ell_i} = 1 .
+\end{equation*}
+\textbf{Note 12.} If $c \equiv m^{e} \pmod{65537}$ with $e$ odd, then $m \equiv c^{\,e^{-1} \bmod 65536} \pmod{65537}$, because the multiplicative group has order $65536$.
+
+\textbf{Note 14.} The M\"obius map $y = (ax+b)/(cx+d)$ over $\mathbb{F}_{257} \cup \{\infty\}$ becomes linear in its unknowns, so three points fix it up to scale:
+\begin{equation*}
+a x + b - c\,x y - d\,y = 0 .
+\end{equation*}

@@ -1,0 +1,8 @@
+A turning grille on a $20 \times 20$ grid groups the cells into orbits under a quarter turn $\rho(r, c) = (c,\ 19 - r)$:
+\begin{equation*}
+\{(r,c),\ \rho(r,c),\ \rho^2(r,c),\ \rho^3(r,c)\}, \qquad \frac{400}{4} = 100 \text{ orbits}.
+\end{equation*}
+A valid stencil has exactly one hole in each orbit, so it has $100$ holes and its four turns read every cell once. With at most one scarred cell per orbit, the other three cells decide whether the scar is a hole:
+\begin{equation*}
+h(\text{scar}) = 1 - \sum_{\text{other three}} h .
+\end{equation*}

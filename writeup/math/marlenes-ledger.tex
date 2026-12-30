@@ -1,0 +1,11 @@
+\textbf{Page key chain.} For each page $n$ with previous answer $a_{n-1}$,
+\begin{equation*}
+k_n = \operatorname{SHA256}(a_{n-1} \,\|\, \text{salt}), \qquad
+\text{page}_n = \operatorname{zlib}^{-1}\big( c_n \oplus KS(k_n) \big),
+\end{equation*}
+where $KS$ is HMAC-SHA256 over the page number and a counter. The first key is the SHA-256 of the four calibration answers as compact JSON.
+
+\textbf{CRT step.} For pairwise coprime moduli $m_i$ with $M = \prod_i m_i$ and $M_i = M/m_i$,
+\begin{equation*}
+x \equiv \sum_i r_i\, M_i\, (M_i^{-1} \bmod m_i) \pmod M .
+\end{equation*}

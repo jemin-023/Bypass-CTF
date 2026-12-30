@@ -1,0 +1,14 @@
+\textbf{Evaluation codes.} A block of the dispatch is a polynomial of degree at most $7$ over $\mathbb{F}_{257}$ with five wrong points. RANSAC picks $8$ points, interpolates, and keeps the candidate that all but the wrong points agree with.
+
+\textbf{Twin polynomials (folios 11 and 17).} An unordered pair $\{f(x), g(x)\}$ is handled through its sum and product:
+\begin{equation*}
+s = f + g, \qquad p = fg, \qquad f, g = \frac{s \pm \sqrt{s^2 - 4p}}{2}.
+\end{equation*}
+\textbf{Residue Chronicle (folio 13).} After dropping the bad channels, the Chinese remainder theorem recovers the value from its residues:
+\begin{equation*}
+X \equiv \sum_i r_i\, M_i\, (M_i^{-1} \bmod m_i) \pmod{M}, \qquad M = \prod_i m_i, \quad M_i = M / m_i, \quad X < 2^{150}.
+\end{equation*}
+\textbf{Folio seal.} With $c_n$ the ciphertext of folio $n$ and $a_{n-1}$ the previous answers,
+\begin{equation*}
+\text{folio}_n = \operatorname{zlib}^{-1}\big( c_n \oplus \operatorname{SHAKE256}(\texttt{SC} \,\|\, n_{\text{u32be}} \,\|\, a_{n-1}) \big).
+\end{equation*}

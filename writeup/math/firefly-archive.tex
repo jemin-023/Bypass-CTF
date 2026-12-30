@@ -1,0 +1,21 @@
+Let $F$ be a ternary form of degree $25$ over $\mathbb{F}_p$, $p = 2^{31} - 1$. It has $\binom{27}{2} = 351$ coefficients. Dividing out the multinomials gives the moments
+\begin{equation*}
+m_{a,b} = c_{a,b} \Big/ \frac{25!}{a!\,b!\,(25-a-b)!} .
+\end{equation*}
+\textbf{Finding the points.} The Hankel (catalecticant) matrix $H_{(a,b),(c,d)} = m_{a+c,\,b+d}$ has rank $21 \times 3 = 63$. Choose rows $R$ and columns $B$ of size $63$ with $H_{R,B}$ invertible. Shifted Hankel matrices then give the multiplication operators:
+\begin{equation*}
+M_x = H_{R,B}^{-1} H^{(x)}_{R,B}, \qquad M_y = H_{R,B}^{-1} H^{(y)}_{R,B}.
+\end{equation*}
+Each eigenvalue $x_j$ of $M_x$ has multiplicity $3$. On its generalized eigenspace take $v$ with $N = M_x - x_j I$ and $N^2 v \neq 0$. Then
+\begin{equation*}
+M_y v = y_j\, v + s_j\, N v + c_j\, N^2 v , \qquad s_j = y'(x_j), \quad c_j = \tfrac12 y''(x_j).
+\end{equation*}
+\textbf{Matching the two sets.} The jets are related by a quadratic map
+\begin{equation*}
+q = T \cdot (x^2,\ xy,\ y^2,\ x,\ y,\ 1)^{\mathsf T}, \qquad T \in \mathbb{F}_p^{3 \times 6},
+\end{equation*}
+and matching a point and its tangent is linear in the 18 entries of $T$ ($3$ equations per point). For a fixed point and tangent the image curvature is affine in the source curvature, $c' = \lambda c + \mu$, so
+\begin{equation*}
+c_B = \frac{c_{\text{glass}} - \mu}{\lambda}, \qquad \Delta = c_B - c_A .
+\end{equation*}
+The differences $\Delta$ at the 21 points feed the key.

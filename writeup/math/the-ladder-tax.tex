@@ -1,0 +1,15 @@
+\textbf{Finite Radon transform.} Let $n = 43$ and let $M$ be the hidden $43 \times 43$ grid with total $T = 58551$. The projections are
+\begin{equation*}
+P_s[i] = \sum_{x + s y \equiv i \ (43)} M[y][x], \qquad P_y[j] = \sum_{x} M[j][x].
+\end{equation*}
+Because $43$ is prime, there are $44$ families of parallel lines ($43$ slopes plus the rows), and exactly one line of each family passes through a given cell. Summing all $44$ lines counts that cell $44$ times and every other cell once:
+\begin{equation*}
+\sum_{s=0}^{42} P_s[x + s y] + P_y[y] = 43\,M[y][x] + T
+\ \Longrightarrow\
+M[y][x] = \frac{1}{43}\Big( \sum_{s=0}^{42} P_s[(x + s y) \bmod 43] + P_y[y] - T \Big).
+\end{equation*}
+\textbf{Truncated measurements.} With $p = 2^{61} - 1$ and secret $z \in \mathbb{Z}_p^6$, each genuine leak drops the low $37$ bits:
+\begin{equation*}
+\langle T_i, z \rangle \equiv 2^{37} Q_i + e_i \pmod p, \qquad 0 \le e_i < 2^{37}.
+\end{equation*}
+This is a hidden-number problem. The vector of errors $e_i$ is short compared with $p$, so lattice reduction recovers it, and $z$ follows from linear algebra modulo $p$.

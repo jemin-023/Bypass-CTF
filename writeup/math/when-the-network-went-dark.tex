@@ -1,0 +1,21 @@
+For modulus $q$ and each kept row $t$,
+\begin{equation*}
+b_t \equiv a_t S_q + g_t z_t \pmod q, \qquad a_t \in \mathbb{Z}_q^{38},\quad b_t \in \mathbb{Z}_q^{6},\quad z_t \in [-2,2]^6 .
+\end{equation*}
+Dividing by the known scalar $g_t$ isolates the small part:
+\begin{equation*}
+z_t \equiv g_t^{-1} b_t - g_t^{-1} a_t S_q \pmod q .
+\end{equation*}
+So each column of $Z \in \mathbb{Z}^{144 \times 6}$ lies, modulo $q$, in the span of the $38 + 6 = 44$ columns of $g^{-1}[\,a \mid b\,]$ together with 12 unit vectors for the missing rows:
+\begin{equation*}
+\dim V_q = 44 + 12 = 56 .
+\end{equation*}
+The Chinese remainder theorem glues the twelve conditions into one lattice,
+\begin{equation*}
+\Lambda = \{\, v \in \mathbb{Z}^{144} : v \bmod q_i \in V_{q_i},\ i = 1,\dots,12 \,\}, \qquad Q = \prod_{i=1}^{12} q_i .
+\end{equation*}
+A dimension count gives
+\begin{equation*}
+\det \Lambda = \prod_{i=1}^{12} q_i^{\,144-56} = Q^{88}.
+\end{equation*}
+A larger determinant makes generic lattice vectors longer, while the columns of $Z$ stay small (each has norm at most $2\sqrt{144} = 24$). That is why combining all the moduli makes them stand out under LLL.

@@ -1,0 +1,4 @@
+The dispatch layer is a polynomial over $\mathbb{F}_p$ with $p = 65539$. Given enough correct samples $(x_i, y_i)$, interpolation determines it uniquely:
+\begin{equation*}
+f(x) = \sum_{i=0}^{d} y_i \prod_{j \neq i} \frac{x - x_j}{x_i - x_j} \pmod{p}, \qquad d = \deg f .
+\end{equation*}

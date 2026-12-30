@@ -1,0 +1,16 @@
+All arithmetic is in $\mathrm{GF}(2^{128})$, where addition is XOR. With no AAD and one ciphertext block $C_i$, the tag under nonce block $J_0$ is
+\begin{equation*}
+T_i = C_i\,H^2 \oplus L\,H \oplus E_K(J_0), \qquad i = 1, 2,
+\end{equation*}
+where $L$ is the length block, the same for both messages. Reusing the nonce makes $E_K(J_0)$ the same too, so both terms cancel:
+\begin{align*}
+T_1 \oplus T_2 &= (C_1 \oplus C_2)\,H^2, \\
+H^2 &= (T_1 \oplus T_2)\,(C_1 \oplus C_2)^{-1}, \\
+H &= (H^2)^{2^{127}} .
+\end{align*}
+The last line works because squaring is a bijection in characteristic 2 and $a^{2^{128}} = a$. With $H$ known,
+\begin{align*}
+E_K(J_0) &= T_1 \oplus C_1 H^2 \oplus L H, \\
+T^{*} &= \operatorname{GHASH}_H(A^{*}, C^{*}) \oplus E_K(J_0),
+\end{align*}
+where $A^{*}$ and $C^{*}$ are the target AAD and ciphertext.

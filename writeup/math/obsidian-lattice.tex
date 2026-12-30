@@ -1,0 +1,14 @@
+Each sample gives an unordered pair $\{u, v\} = \{P(x), Q(x)\}$ over $\mathbb{F}_p$, $p = 65539$, with $\deg P = \deg Q = 9$. The symmetric functions do not depend on the order:
+\begin{align*}
+S(x) &= P(x) + Q(x), & \deg S &\le 9, \\
+N(x) &= P(x)\,Q(x), & \deg N &\le 18 .
+\end{align*}
+After fitting $S$ and $N$, the discriminant is a perfect square:
+\begin{equation*}
+S^2 - 4N = (P + Q)^2 - 4PQ = (P - Q)^2 = T^2 .
+\end{equation*}
+A polynomial square root gives $T$ up to sign, and
+\begin{equation*}
+P = \frac{S + T}{2}, \qquad Q = \frac{S - T}{2}.
+\end{equation*}
+Flipping the sign of $T$ only swaps $P$ and $Q$.

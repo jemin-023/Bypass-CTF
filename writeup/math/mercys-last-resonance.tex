@@ -1,0 +1,23 @@
+\textbf{Chirp symbols.} Each symbol $17a + b$ lasts $96$ frames, with
+\begin{equation*}
+f(n) = 700 + 320\,a + 250\,b\,\frac{n}{96} \ \text{Hz}.
+\end{equation*}
+The unknown phase is removed by non-coherent detection, $\hat{s} = \arg\max_s |\langle z, t_s \rangle|$, over the $257$ templates $t_s$.
+
+\textbf{Reed--Solomon.} The $32$ data symbols are evaluations of a polynomial of degree at most $23$ over $\mathbb{F}_{257}$, so a page corrects up to
+\begin{equation*}
+\left\lfloor \frac{32 - 24}{2} \right\rfloor = 4 \text{ errors},
+\end{equation*}
+which matches the $1$ to $4$ errors seen per page.
+
+\textbf{MIMO channel.} With tap matrices $M_0, M_1, M_2$, the sources are recovered frame by frame:
+\begin{equation*}
+Y[n] = M_0 S[n] + M_1 S[n-1] + M_2 S[n-2]
+\ \Longrightarrow\
+S[n] = M_0^{+}\big( Y[n] - M_1 S[n-1] - M_2 S[n-2] \big).
+\end{equation*}
+\textbf{Sweep frequency.}
+\begin{equation*}
+f[n] = \frac{F_s}{2\pi} \arg\!\big( S[n+1]\,\overline{S[n]} \big).
+\end{equation*}
+\textbf{Subset sum.} Find $b \in \{0,1\}^{56}$ with $\sum_e b_e w_e = C$, where $C$ is the given checksum. Meet-in-the-middle over four lists of $14$ items stores only lists of $2^{14}$ sums.
