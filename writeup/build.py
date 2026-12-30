@@ -402,17 +402,23 @@ def main():
         for r in rs:
             T.append('%s & %d & %s\\\\\n' % (esc(r['name']), r['pts'], esc_break(r['flag'])))
     T.append('\\bottomrule\\end{longtable}}\n')
-    T.append(r'''\clearpage\thispagestyle{empty}\markboth{}{}\vspace*{1.2cm}
+    T.append(r'''\clearpage\thispagestyle{empty}\markboth{}{}\vspace*{0.1cm}
 \begin{center}
+\includegraphics[height=4.6cm]{img/statue.jpg}\par\vspace{0.1cm}
+{\sffamily\small\itshape\color{black!60} me at stage 54 of 55 (yes, this guy was a challenge: What Silence Conceals)}\par\vspace{0.5cm}
 {\sffamily\fontsize{40}{46}\selectfont\bfseries\color{accent} LARP BEGINS HERE}\par\vspace{0.3cm}
 {\sffamily\large\color{black!60} please put on your hoodie and open a green-on-black terminal}\par\vspace{1cm}
-\begin{tcolorbox}[enhanced,width=0.86\linewidth,colback=black!90,colframe=black,arc=3pt,halign=left,fontupper=\ttfamily\color{green!75!white}]
+\begin{minipage}[c]{0.19\linewidth}\centering\includegraphics[width=\linewidth]{img/tank_l.png}\end{minipage}\hfill\begin{minipage}[c]{0.58\linewidth}
+\begin{tcolorbox}[enhanced,width=\linewidth,colback=black!90,colframe=black,arc=3pt,halign=left,fontupper=\ttfamily\color{green!75!white}]
 \$ whoami\\ definitely\_a\_hacker\\[4pt]
 \$ sudo solve --all-challenges\\ {}[sudo] password for definitely\_a\_hacker: hunter2\\ I'm in.
-\end{tcolorbox}\vspace{0.6cm}
-\begin{tcolorbox}[enhanced,width=0.86\linewidth,colback=yellow!12,colframe=orange!80!black,arc=3pt,fonttitle=\sffamily\bfseries,title={The five stages of a CTF},halign=left]
+\end{tcolorbox}
+\end{minipage}\hfill\begin{minipage}[c]{0.19\linewidth}\centering\includegraphics[width=\linewidth]{img/tank_r.png}\end{minipage}\par\vspace{0.6cm}
+\begin{minipage}[c]{0.19\linewidth}\centering\includegraphics[width=\linewidth]{img/tank_l.png}\end{minipage}\hfill\begin{minipage}[c]{0.58\linewidth}
+\begin{tcolorbox}[enhanced,width=\linewidth,colback=yellow!12,colframe=orange!80!black,arc=3pt,fonttitle=\sffamily\bfseries,title={The five stages of a CTF},halign=left]
 \sffamily 1. ``This one looks easy.''\\ 2. \texttt{strings file | grep CTF}\\ 3. Rot13. Base64. Rot13 again, just in case.\\ 4. ``The challenge is broken.''\\ 5. ``Oh. It was in the description.''
-\end{tcolorbox}\vspace{0.6cm}
+\end{tcolorbox}
+\end{minipage}\hfill\begin{minipage}[c]{0.19\linewidth}\centering\includegraphics[width=\linewidth]{img/tank_r.png}\end{minipage}\par\vspace{0.6cm}
 \begin{tcolorbox}[enhanced,width=0.86\linewidth,colback=blue!4,colframe=blue!50!black,arc=3pt,halign=center]
 \sffamily Nobody:\\ Absolutely nobody:\\ The challenge authors: {\bfseries ``what if it was 61 sealed stages''}
 \end{tcolorbox}\vspace{1cm}
